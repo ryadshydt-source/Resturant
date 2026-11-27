@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم فودي (Foodie) | أشهى المأكولات وتجربة طعام استثنائية</title>
+
+    <!-- خطوط Google Fonts العربية (Tajawal & Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        creamBg: '#FFFBF5',
+                        creamCard: '#FFF6E9',
+                        brandOrange: '#F59E0B',
+                        brandOrangeDark: '#D97706',
+                        brandGreen: '#16A34A',
+                        brandDark: '#1F2937',
+                        brandMuted: '#6B7280',
+                    },
+                    boxShadow: {
+                        'soft': '0 15px 40px -10px rgba(245, 158, 11, 0.12)',
+                        'card': '0 10px 30px -5px rgba(31, 41, 55, 0.06)',
+                        'card-hover': '0 20px 40px -10px rgba(245, 158, 11, 0.22)',
+                        'orange-glow': '0 10px 25px -5px rgba(245, 158, 11, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FFFBF5;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* إطار دائري متقطع مستوحى من الصورة المرفقة */
+        .dashed-circle-ring {
+            border: 6px dashed rgba(245, 158, 11, 0.55);
+            animation: spinSlow 45s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* شكل بيضاوي يدوي حول الكلمة المميزة */
+        .hand-drawn-highlight {
+            position: relative;
+            display: inline-block;
+            color: #F59E0B;
+        }
+        .hand-drawn-highlight::after {
+            content: '';
+            position: absolute;
+            inset: -4px -12px;
+            border: 2.5px solid #F59E0B;
+            border-radius: 52% 48% 55% 45% / 45% 55% 45% 55%;
+            transform: rotate(-2deg);
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        /* بطاقات الأطباق */
+        .dish-card {
+            background: #FFFFFF;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -5px rgba(31, 41, 55, 0.05);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(245, 158, 11, 0.08);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 45px -10px rgba(245, 158, 11, 0.2);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.08) rotate(4deg);
+        }
+
+        .dish-img {
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBF5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FCD34D;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandOrange selection:text-white">
+
+    <!-- ==================== شريط التنقل العلوي (Navbar) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#FFFBF5]/90 backdrop-blur-md border-b border-amber-100/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- شعار المطعم (Foodie / فودي) -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white text-xl shadow-orange-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-2xl font-black text-brandOrange tracking-tight leading-none">
+                            فودي <span class="text-brandDark text-lg font-extrabold">Foodie</span>
+                        </span>
+                        <span class="text-[11px] text-brandMuted font-medium">مذاق يأسر الحواس</span>
+                    </div>
+                </a>
+
+                <!-- روابط الأقسام للشاشات الكبيرة -->
+                <nav class="hidden lg:flex items-center gap-7 text-[15px] font-bold">
+                    <a href="#home" class="text-brandOrange relative after:content-[''] after:block after:w-1.5 after:h-1.5 after:rounded-full after:bg-brandOrange after:mx-auto after:mt-0.5">الرئيسية</a>
+                    <a href="#popular" class="text-brandDark hover:text-brandOrange transition-colors">الأكثر طلباً</a>
+                    <a href="#menu" class="text-brandDark hover:text-brandOrange transition-colors">قائمة الطعام</a>
+                    <a href="#about" class="text-brandDark hover:text-brandOrange transition-colors">عن المطعم</a>
+                    <a href="#reservation" class="text-brandDark hover:text-brandOrange transition-colors">حجز طاولة</a>
+                    <a href="#contact" class="text-brandDark hover:text-brandOrange transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أيقونات التفاعل (بحث، مفضلة، سلة، زر الحجز) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر البحث السريع -->
+                    <a href="#menu" id="navSearchBtn" title="ابحث في القائمة" class="w-10 h-10 rounded-full bg-white hover:bg-amber-50 text-brandDark hover:text-brandOrange border border-amber-100 flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </a>
+
+                    <!-- زر المفضلة -->
+                    <button id="favoritesBtn" title="الأطباق المفضلة" class="relative w-10 h-10 rounded-full bg-white hover:bg-amber-50 text-brandDark hover:text-rose-500 border border-amber-100 flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-regular fa-heart text-base"></i>
+                        <span id="favCountBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- زر سلة الطلبات -->
+                    <button id="openCartBtn" title="سلة الطلبات" class="relative w-10 h-10 rounded-full bg-white hover:bg-amber-50 text-brandDark hover:text-brandOrange border border-amber-100 flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span id="cartCountBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brandOrange text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- زر احجز الآن -->
+                    <a href="#reservation" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-sm shadow-orange-glow hover:-translate-y-0.5 transition-all">
+                        احجز طاولة
+                    </a>
+
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobileMenuBtn" aria-label="فتح القائمة" class="lg:hidden w-10 h-10 rounded-xl bg-white border border-amber-100 text-brandDark flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-amber-100 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#home" class="mobile-link block py-2 text-brandOrange font-bold">الرئيسية</a>
+            <a href="#popular" class="mobile-link block py-2 text-brandDark hover:text-brandOrange font-bold">الأطباق الأكثر طلباً</a>
+            <a href="#menu" class="mobile-link block py-2 text-brandDark hover:text-brandOrange font-bold">قائمة الطعام الكاملة</a>
+            <a href="#about" class="mobile-link block py-2 text-brandDark hover:text-brandOrange font-bold">عن المطعم</a>
+            <a href="#reservation" class="mobile-link block py-2 text-brandDark hover:text-brandOrange font-bold">حجز طاولة</a>
+            <a href="#contact" class="mobile-link block py-2 text-brandDark hover:text-brandOrange font-bold">تواصل معنا</a>
+            <div class="pt-2">
+                <a href="#reservation" class="mobile-link block w-full text-center py-3 rounded-xl bg-brandOrange text-white font-bold shadow-orange-glow">
+                    احجز طاولتك الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="relative pt-10 pb-20 lg:py-20 overflow-hidden">
+        <!-- عناصر زخرفية خفيفة في الخلفية -->
+        <div class="hidden md:block absolute top-14 right-12 text-emerald-500/25 text-4xl rotate-12 pointer-events-none">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div class="hidden md:block absolute bottom-16 left-1/2 text-amber-500/20 text-4xl -rotate-12 pointer-events-none">
+            <i class="fa-solid fa-pepper-hot"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- العمود الأيمن: النصوص والأزرار -->
+                <div class="lg:col-span-6 space-y-6 text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/80 text-brandOrangeDark font-bold text-sm">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <span>أهلاً بك في مطعم فودي</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-black text-brandDark leading-[1.22]">
+                        استمتع بأشهى
+                        <span class="hand-drawn-highlight mx-1">المأكولات</span>
+                        <br>
+                        الطازجة كل يوم
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brandMuted leading-relaxed max-w-xl">
+                        نقدم لك تجربة طعام استثنائية تجمع بين المكونات الطازجة المختارة بعناية، والوصفات العالمية والمحلية الأصيلة التي يبدع في تحضيرها أمهر الطهاة.
+                    </p>
+
+                    <!-- أزرار الإجراءات (احجز طاولة / اطلب أونلاين) -->
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="#reservation" class="px-8 py-4 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-base shadow-orange-glow hover:-translate-y-1 transition-all flex items-center gap-2.5">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>احجز طاولة الآن</span>
+                        </a>
+
+                        <a href="#menu" class="px-8 py-4 rounded-xl bg-white hover:bg-amber-50 text-brandDark border-2 border-amber-200 font-bold text-base hover:-translate-y-1 transition-all flex items-center gap-2.5 shadow-sm">
+                            <i class="fa-solid fa-bag-shopping text-brandOrange"></i>
+                            <span>اطلب أونلاين</span>
+                        </a>
+                    </div>
+
+                    <!-- أوقات العمل -->
+                    <div class="pt-3 flex items-center gap-3 text-sm font-bold text-brandDark">
+                        <div class="w-9 h-9 rounded-full bg-emerald-100 text-brandGreen flex items-center justify-center">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <span class="text-brandMuted font-medium ml-1">ساعات العمل اليومية:</span>
+                            <span>11:00 صباحاً - 11:00 مساءً</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: الطبق الرئيسي مع الإطار الدائري المتقطع والبطاقة العائمة -->
+                <div class="lg:col-span-6 flex justify-center relative">
+                    <div class="relative w-[310px] h-[310px] sm:w-[430px] sm:h-[430px] flex items-center justify-center">
+                        
+                        <!-- الإطار البرتقالي الدائري المتقطع المتحرك -->
+                        <div class="absolute inset-0 rounded-full dashed-circle-ring"></div>
+
+                        <!-- شارة أفضل طبق (Best Food) أعلى اليسار -->
+                        <div class="absolute top-4 left-2 sm:top-6 sm:left-4 z-20 bg-white px-4 py-2 rounded-2xl shadow-card border border-amber-100 flex items-center gap-2">
+                            <span class="text-xs sm:text-sm font-extrabold text-brandDark">أفضل طبق صحي</span>
+                            <span class="text-base">🥗</span>
+                        </div>
+
+                        <!-- الصورة الدائرية للطبق الرئيسي -->
+                        <div class="w-[265px] h-[265px] sm:w-[370px] sm:h-[370px] rounded-full overflow-hidden shadow-2xl border-8 border-white bg-white relative z-10">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/600x600/FFF6E9/F59E0B?text=سلطة+السلمون+المشوي'"
+                                 alt="سلطة السلمون المشوي الطازجة" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <!-- البطاقة العائمة الصغيرة (Salman Salad / سلطة السلمون) -->
+                        <div class="absolute -bottom-4 right-0 sm:bottom-2 sm:-right-4 z-20 bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-card-hover border border-amber-100 flex items-center gap-3.5 max-w-[265px] sm:max-w-[295px]">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" 
+                                 onerror="this.src='https://placehold.co/100x100/FFF6E9/F59E0B?text=طبق'"
+                                 alt="سلطة السلمون" 
+                                 class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-amber-200 flex-shrink-0">
+                            <div class="text-right">
+                                <h4 class="font-heading font-extrabold text-brandDark text-sm sm:text-base">سلطة السلمون المشوي</h4>
+                                <div class="flex items-center gap-0.5 text-amber-400 text-xs my-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <span class="text-brandMuted text-[11px] mr-1">(4.9)</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-heading font-black text-brandOrange text-base">45 ر.س</span>
+                                    <button onclick="addToCartById(1)" class="text-xs font-bold text-brandGreen hover:underline">
+                                        + أضف للسلة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الأطباق الأكثر طلباً (Popular Dishes) ==================== -->
+    <section id="popular" class="py-16 lg:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم مع أزرار التنقل -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-brandOrange font-bold text-sm uppercase tracking-wider">اختيارات زبائننا المفضلة</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-brandDark mt-1">
+                        الأطباق الأكثر <span class="hand-drawn-highlight">طلباً</span>
+                    </h2>
+                </div>
+
+                <!-- أزرار التمرير / التبديل بين مجموعات الأطباق الأكثر طلباً -->
+                <div class="flex items-center gap-3">
+                    <button id="popularPrevBtn" aria-label="السابق" class="w-11 h-11 rounded-full bg-white hover:bg-amber-50 text-brandDark border border-amber-200 flex items-center justify-center shadow-sm transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button id="popularNextBtn" aria-label="التالي" class="w-11 h-11 rounded-full bg-brandOrange hover:bg-brandOrangeDark text-white flex items-center justify-center shadow-orange-glow transition-all">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات (4 بطاقات متناسقة كما في التصميم المرفق) -->
+            <div id="popularDishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم قائمة الطعام الكاملة (Full Menu) ==================== -->
+    <section id="menu" class="py-16 lg:py-24 bg-[#FFF6E9]/70 border-y border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brandOrange font-bold text-sm uppercase tracking-wider">تشكيلة غنية ترضي جميع الأذواق</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-brandDark mt-1">
+                    قائمة <span class="hand-drawn-highlight">الطعام</span> الكاملة
+                </h2>
+                <p class="text-brandMuted text-sm sm:text-base mt-3">
+                    اختر من بين باقة متنوعة من الأطباق الرئيسية، الباستا، السلطات الطازجة، والمشروبات المنعشة.
+                </p>
+            </div>
+
+            <!-- شريط البحث الفوري + تبويبات التصنيف -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 mb-12">
+                
+                <!-- تبويبات التصفية -->
+                <div id="menuCategoryTabs" class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button data-category="all" class="menu-tab active px-5 py-2.5 rounded-xl text-sm font-bold bg-brandOrange text-white shadow-orange-glow transition-all">
+                        الكل
+                    </button>
+                    <button data-category="أطباق رئيسية" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-brandDark hover:text-brandOrange border border-amber-100 transition-all">
+                        أطباق رئيسية
+                    </button>
+                    <button data-category="باستا ونودلز" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-brandDark hover:text-brandOrange border border-amber-100 transition-all">
+                        باستا ونودلز
+                    </button>
+                    <button data-category="سلطات ومقبلات" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-brandDark hover:text-brandOrange border border-amber-100 transition-all">
+                        سلطات ومقبلات
+                    </button>
+                    <button data-category="مشروبات وحلويات" class="menu-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-brandDark hover:text-brandOrange border border-amber-100 transition-all">
+                        مشروبات وحلويات
+                    </button>
+                </div>
+
+                <!-- حقل البحث الفوري -->
+                <div class="relative w-full lg:w-80">
+                    <input type="text" id="menuSearchInput" placeholder="ابحث باسم الطبق أو المكونات..." class="w-full pr-11 pl-4 py-3 rounded-xl bg-white border border-amber-200 text-sm text-brandDark placeholder-brandMuted focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200 transition-all shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-brandOrange"></i>
+                </div>
+            </div>
+
+            <!-- شبكة أطباق القائمة الكاملة -->
+            <div id="fullMenuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليد العناصر ديناميكياً via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم عن المطعم ومعلومات التواصل (About & Restaurant Info) ==================== -->
+    <section id="about" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- صور المطعم والأجواء -->
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="space-y-4 sm:space-y-6">
+                            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/4.5]">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" 
+                                     onerror="this.src='https://placehold.co/500x560/FFF6E9/F59E0B?text=أجواء+المطعم'"
+                                     alt="صالة مطعم فودي" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="bg-brandOrange text-white rounded-3xl p-6 shadow-orange-glow text-center">
+                                <div class="font-heading text-3xl sm:text-4xl font-black">+15</div>
+                                <div class="text-sm font-bold mt-1">عاماً من التميز في فنون الطهي</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4 sm:space-y-6 pt-8">
+                            <div class="bg-white rounded-3xl p-6 shadow-card border border-amber-100 text-center">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brandGreen flex items-center justify-center text-xl mx-auto mb-2">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <div class="font-heading font-extrabold text-brandDark text-base">مكونات طازجة 100%</div>
+                                <p class="text-xs text-brandMuted mt-1">نختار خضرواتنا ولحومنا يومياً من أفضل المزارع</p>
+                            </div>
+                            <div class="rounded-3xl overflow-hidden shadow-card aspect-[4/4.5]">
+                                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" 
+                                     onerror="this.src='https://placehold.co/500x560/FFF6E9/F59E0B?text=طهاة+محترفون'"
+                                     alt="تحضير الأطباق في المطبخ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قصة المطعم ومعلوماته -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brandOrange font-bold text-sm uppercase tracking-wider">قصتنا وهويتنا</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-brandDark leading-tight">
+                        لماذا يختارنا عشاق <span class="hand-drawn-highlight">المذاق</span> الأصيل؟
+                    </h2>
+                    <p class="text-brandMuted text-base leading-relaxed">
+                        تأسس مطعم <strong>فودي (Foodie)</strong> برؤية واضحة: تقديم أطباق صحية وشهية تجمع بين النكهات العالمية الغنية واللمسة الشرقية الدافئة، في أجواء عائلية مريحة تناسب جميع المناسبات.
+                    </p>
+
+                    <!-- بطاقات المميزات -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-amber-100 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-brandOrange flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandDark text-sm">طهاة حائزون على جوائز</h4>
+                                <p class="text-xs text-brandMuted mt-0.5">خبرة عالمية في تحضير وتقديم أرقى الأطباق.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-amber-100 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-brandGreen flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brandDark text-sm">توصيل سريع وساخن</h4>
+                                <p class="text-xs text-brandMuted mt-0.5">نصل إليك خلال 30 دقيقة بتغليف يحافظ على الحرارة.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات معلومات المطعم (العنوان، الهاتف، البريد، ساعات العمل) -->
+                    <div id="contact" class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#FFF6E9] p-4 rounded-2xl border border-amber-200/60 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-white text-brandOrange flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-brandMuted font-bold">عنوان المطعم</div>
+                                <div class="text-sm font-extrabold text-brandDark">شارع التحلية، حي العليا، الرياض</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFF6E9] p-4 rounded-2xl border border-amber-200/60 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-white text-brandGreen flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-brandMuted font-bold">رقم الهاتف والحجوزات</div>
+                                <div dir="ltr" class="text-sm font-extrabold text-brandDark text-right">+966 11 456 7890</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFF6E9] p-4 rounded-2xl border border-amber-200/60 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-white text-brandOrange flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-brandMuted font-bold">البريد الإلكتروني</div>
+                                <div class="text-sm font-extrabold text-brandDark">hello@foodie-rest.com</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFF6E9] p-4 rounded-2xl border border-amber-200/60 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-white text-brandOrange flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-brandMuted font-bold">أوقات الدوام</div>
+                                <div class="text-sm font-extrabold text-brandDark">يومياً: 11:00 ص - 11:00 م</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم ونموذج حجز طاولة (Table Reservation) ==================== -->
+    <section id="reservation" class="py-16 lg:py-24 bg-[#FFF6E9] border-t border-amber-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brandOrange font-bold text-sm uppercase tracking-wider">اضمن مكانك المفضل</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-brandDark mt-1">
+                    احجز <span class="hand-drawn-highlight">طاولتك</span> الآن
+                </h2>
+                <p class="text-brandMuted text-sm sm:text-base mt-3">
+                    سواء كنت تخطط لعشاء عائلي، اجتماع عمل، أو مناسبة خاصة، يسعدنا تجهيز طاولتك مسبقاً.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-soft border border-amber-100 p-6 sm:p-10 lg:p-12">
+                <!-- نموذج الحجز -->
+                <form id="reservationForm" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- الاسم الكامل -->
+                        <div>
+                            <label for="resName" class="block text-xs font-extrabold text-brandDark mb-2">الاسم الكامل *</label>
+                            <div class="relative">
+                                <input type="text" id="resName" required placeholder="أدخل اسمك الكامل" class="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                                <i class="fa-regular fa-user absolute right-3.5 top-1/2 -translate-y-1/2 text-brandOrange"></i>
+                            </div>
+                        </div>
+
+                        <!-- رقم الهاتف -->
+                        <div>
+                            <label for="resPhone" class="block text-xs font-extrabold text-brandDark mb-2">رقم الجوال *</label>
+                            <div class="relative">
+                                <input type="tel" id="resPhone" required placeholder="05XXXXXXXX" class="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                                <i class="fa-solid fa-phone absolute right-3.5 top-1/2 -translate-y-1/2 text-brandOrange"></i>
+                            </div>
+                        </div>
+
+                        <!-- البريد الإلكتروني -->
+                        <div>
+                            <label for="resEmail" class="block text-xs font-extrabold text-brandDark mb-2">البريد الإلكتروني</label>
+                            <div class="relative">
+                                <input type="email" id="resEmail" placeholder="name@example.com" class="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                                <i class="fa-regular fa-envelope absolute right-3.5 top-1/2 -translate-y-1/2 text-brandOrange"></i>
+                            </div>
+                        </div>
+
+                        <!-- التاريخ -->
+                        <div>
+                            <label for="resDate" class="block text-xs font-extrabold text-brandDark mb-2">تاريخ الحجز *</label>
+                            <input type="date" id="resDate" required class="w-full px-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                        </div>
+
+                        <!-- الوقت -->
+                        <div>
+                            <label for="resTime" class="block text-xs font-extrabold text-brandDark mb-2">الوقت المفضل *</label>
+                            <select id="resTime" required class="w-full px-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                                <option value="01:00 ظهراً">01:00 ظهراً (غداء)</option>
+                                <option value="03:00 عصراً">03:00 عصراً (غداء)</option>
+                                <option value="06:00 مساءً">06:00 مساءً</option>
+                                <option value="08:00 مساءً" selected>08:00 مساءً (عشاء)</option>
+                                <option value="09:30 مساءً">09:30 مساءً (عشاء)</option>
+                                <option value="10:30 مساءً">10:30 مساءً</option>
+                            </select>
+                        </div>
+
+                        <!-- عدد الأشخاص -->
+                        <div>
+                            <label for="resGuests" class="block text-xs font-extrabold text-brandDark mb-2">عدد الضيوف *</label>
+                            <select id="resGuests" required class="w-full px-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200">
+                                <option value="شخصين (2)">شخصين (2)</option>
+                                <option value="3 أشخاص">3 أشخاص</option>
+                                <option value="4 أشخاص (عائلة)" selected>4 أشخاص (عائلة)</option>
+                                <option value="6 أشخاص">6 أشخاص</option>
+                                <option value="8 أشخاص أو أكثر">8 أشخاص أو أكثر</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- اختيار نوع الجلسة (داخلية / خارجية) -->
+                    <div>
+                        <label class="block text-xs font-extrabold text-brandDark mb-2.5">نوع الجلسة المفضلة *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="seatingType" value="جلسة داخلية مكيفة" checked class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-amber-100 bg-[#FFFBF5] peer-checked:border-brandOrange peer-checked:bg-amber-50/70 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brandOrange flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-couch"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-brandDark text-sm">جلسة داخلية</div>
+                                        <div class="text-xs text-brandMuted">أجواء هادئة ومكيفة بالكامل</div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="seatingType" value="جلسة خارجية في التراس" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-amber-100 bg-[#FFFBF5] peer-checked:border-brandOrange peer-checked:bg-amber-50/70 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brandGreen flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-tree"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-brandDark text-sm">جلسة خارجية (التراس)</div>
+                                        <div class="text-xs text-brandMuted">إطلالة مفتوحة وهواء منعش</div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ملاحظات خاصة -->
+                    <div>
+                        <label for="resNotes" class="block text-xs font-extrabold text-brandDark mb-2">ملاحظات خاصة (اختياري)</label>
+                        <textarea id="resNotes" rows="3" placeholder="مثال: كرسي للأطفال، احتفال بيوم ميلاد، حساسية من مكونات معينة..." class="w-full px-4 py-3 rounded-xl bg-[#FFFBF5] border border-amber-200 text-sm text-brandDark focus:outline-none focus:border-brandOrange focus:ring-2 focus:ring-amber-200 resize-none"></textarea>
+                    </div>
+
+                    <!-- زر تأكيد الحجز -->
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto min-w-[260px] px-10 py-4 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-base shadow-orange-glow hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>تأكيد حجز الطاولة</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- بطاقة تأكيد الحجز برقم مرجعي (تظهر بعد الإرسال) -->
+                <div id="reservationConfirmation" class="hidden text-center py-6 space-y-5">
+                    <div class="w-20 h-20 rounded-full bg-emerald-100 text-brandGreen flex items-center justify-center text-4xl mx-auto shadow-sm">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-brandOrangeDark font-extrabold text-xs mb-2">
+                            رقم الحجز المرجعي: <span id="refNumber" dir="ltr">#FD-8492</span>
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brandDark">تم استلام حجزك بنجاح!</h3>
+                        <p class="text-brandMuted text-sm mt-1">نتطلع لاستقبالك في مطعم فودي وتقديم تجربة لا تُنسى.</p>
+                    </div>
+
+                    <div id="reservationSummaryBox" class="max-w-md mx-auto bg-[#FFFBF5] border border-amber-200 rounded-2xl p-5 text-right text-sm space-y-2">
+                        <!-- تفاصيل الحجز -->
+                    </div>
+
+                    <div class="pt-2">
+                        <button id="newReservationBtn" class="px-6 py-3 rounded-xl bg-white hover:bg-amber-50 text-brandDark border border-amber-200 font-bold text-sm transition-all">
+                            إجراء حجز آخر
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer class="bg-brandDark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                
+                <!-- العمود 1: الشعار والوصف -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-brandOrange flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <span class="font-heading text-2xl font-black text-brandOrange">
+                            فودي <span class="text-white text-lg">Foodie</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        وجهتك الأولى للاستمتاع بأشهى الأطباق الطازجة المحضرة بشغف وإتقان. نجمع بين جودة المكونات وروعة التقديم.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brandOrange text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#home" aria-label="Twitter" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brandOrange text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#home" aria-label="Snapchat" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brandOrange text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-snapchat"></i></a>
+                        <a href="#home" aria-label="TikTok" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brandOrange text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- العمود 2: روابط سريعة -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-brandOrange transition-colors">الرئيسية</a></li>
+                        <li><a href="#popular" class="hover:text-brandOrange transition-colors">الأطباق الأكثر طلباً</a></li>
+                        <li><a href="#menu" class="hover:text-brandOrange transition-colors">قائمة الطعام الكاملة</a></li>
+                        <li><a href="#about" class="hover:text-brandOrange transition-colors">عن المطعم</a></li>
+                        <li><a href="#reservation" class="hover:text-brandOrange transition-colors">حجز طاولة</a></li>
+                    </ul>
+                </div>
+
+                <!-- العمود 3: ساعات العمل -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-4">ساعات العمل</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex justify-between"><span>السبت - الأربعاء:</span><span class="text-white font-semibold">11:00 ص - 11:00 م</span></li>
+                        <li class="flex justify-between"><span>الخميس والجمعة:</span><span class="text-white font-semibold">12:00 م - 01:00 ص</span></li>
+                        <li class="pt-2 text-xs text-amber-400"><i class="fa-solid fa-circle-info ml-1"></i> خدمة التوصيل متاحة طوال ساعات العمل</li>
+                    </ul>
+                </div>
+
+                <!-- العمود 4: تواصل معنا -->
+                <div>
+                    <h4 class="font-heading text-lg font-bold text-white mb-4">معلومات التواصل</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brandOrange mt-1"></i>
+                            <span>شارع التحلية، حي العليا، الرياض</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brandOrange"></i>
+                            <span dir="ltr">+966 11 456 7890</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-brandOrange"></i>
+                            <span>hello@foodie-rest.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-gray-500">
+                &copy; 2026 مطعم فودي (Foodie Restaurant). جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== سلة الطلبات الجانبية (Cart Drawer) ==================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="cartBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            
+            <!-- رأس السلة -->
+            <div class="p-5 border-b border-amber-100 flex items-center justify-between bg-[#FFFBF5]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brandOrange text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-black text-brandDark">سلة طلباتك</h3>
+                </div>
+                <button id="closeCartBtn" class="w-9 h-9 rounded-xl bg-white border border-amber-100 hover:bg-amber-50 text-brandDark flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- قائمة العناصر داخل السلة -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+
+            <!-- ملخص الفاتورة وزر إتمام الطلب -->
+            <div id="cartFooter" class="p-5 border-t border-amber-100 bg-[#FFFBF5] space-y-3">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-brandMuted">
+                        <span>المجموع الفرعي</span>
+                        <span id="cartSubtotal" class="font-bold text-brandDark">0 ر.س</span>
+                    </div>
+                    <div class="flex justify-between text-brandMuted">
+                        <span>ضريبة القيمة المضافة (15%)</span>
+                        <span id="cartTax" class="font-bold text-brandDark">0 ر.س</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-brandDark pt-2 border-t border-amber-200/70">
+                        <span>الإجمالي الكلي</span>
+                        <span id="cartTotal" class="text-brandOrange text-lg">0 ر.س</span>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" class="w-full py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-base shadow-orange-glow transition-all flex items-center justify-center gap-2">
+                    <span>إتمام الطلب الآن</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة المفضلة المنبثقة (Favorites Modal) ==================== -->
+    <div id="favoritesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="favBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-amber-100 z-10 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-amber-100">
+                <h3 class="font-heading text-xl font-black text-brandDark flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    <span>أطباقك المفضلة</span>
+                </h3>
+                <button id="closeFavBtn" class="w-9 h-9 rounded-full bg-amber-50 text-brandDark hover:bg-amber-100 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="favoritesListContainer" class="flex-1 overflow-y-auto py-4 space-y-3">
+                <!-- العناصر المفضلة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق (Toast Notification) ==================== -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brandDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-amber-500/40 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-brandOrange text-white flex items-center justify-center text-sm">
+                <i id="toastIcon" class="fa-solid fa-check"></i>
+            </div>
+            <span id="toastText" class="text-sm font-bold">تمت الإضافة إلى السلة!</span>
+        </div>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي ==================== -->
+    <script>
+        // بيانات قائمة الطعام الكاملة بالصور والأسعار والتصنيفات
+        const menuItems = [
+            {
+                id: 1,
+                name: "سلطة السلمون المشوي",
+                category: "سلطات ومقبلات",
+                price: 45,
+                rating: 4.9,
+                reviews: "5.6k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+                desc: "شرائح سلمون نرويجي مشوي مع خضروات عضوية طازجة وصلصة الليمون والأعشاب."
+            },
+            {
+                id: 2,
+                name: "نودلز صيني بالخضار",
+                category: "باستا ونودلز",
+                price: 38,
+                rating: 4.8,
+                reviews: "4.2k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80",
+                desc: "نودلز آسيوي مقلي على اللهب مع تشكيلة من الخضروات المقرمشة وصلصة الصويا الخاصة."
+            },
+            {
+                id: 3,
+                name: "باستا بيني بومودورو",
+                category: "باستا ونودلز",
+                price: 42,
+                rating: 4.9,
+                reviews: "6.1k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
+                desc: "مكرونة بيني إيطالية مع صلصة الطماطم الطازجة والريحان وجبنة البارميزان المعتقة."
+            },
+            {
+                id: 4,
+                name: "أرز بالكاري والدجاج المتبل",
+                category: "أطباق رئيسية",
+                price: 52,
+                rating: 4.8,
+                reviews: "5.1k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",
+                desc: "قطع دجاج طرية مطهوة بصلصة الكاري الكريمية الغنية تقدم مع أرز بسمتي أبيض."
+            },
+            {
+                id: 5,
+                name: "ستيك لحم ريب آي مشوي",
+                category: "أطباق رئيسية",
+                price: 89,
+                rating: 5.0,
+                reviews: "3.8k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80",
+                desc: "شريحة لحم بقري فاخر مشوية على الفحم تقدم مع خضار سوتيه وصلصة الفلفل الأسود."
+            },
+            {
+                id: 6,
+                name: "فيتوتشيني ألفريدو بالدجاج",
+                category: "باستا ونودلز",
+                price: 48,
+                rating: 4.7,
+                reviews: "4.9k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80",
+                desc: "باستا فيتوتشيني بصلصة الكريمة البيضاء والفطر الطازج مع صدور الدجاج المشوية."
+            },
+            {
+                id: 7,
+                name: "سلطة سيزر بالدجاج المشوي",
+                category: "سلطات ومقبلات",
+                price: 34,
+                rating: 4.6,
+                reviews: "3.2k",
+                popular: false,
+                image: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=600&q=80",
+                desc: "خس روماني مقرمش مع قطع الدجاج المشوي والخبز المحمص وصلصة السيزر الأصلية."
+            },
+            {
+                id: 8,
+                name: "برجر اللحم الفاخر بالجبن",
+                category: "أطباق رئيسية",
+                price: 46,
+                rating: 4.9,
+                reviews: "7.0k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+                desc: "شريحة لحم أنجوس طازجة مع جبن الشيدر الذائب والبصل المكرمل وبطاطس مقرمشة."
+            },
+            {
+                id: 9,
+                name: "موهيتو الليمون والنعناع المنعش",
+                category: "مشروبات وحلويات",
+                price: 22,
+                rating: 4.8,
+                reviews: "2.9k",
+                popular: false,
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
+                desc: "مزيج بارد ومنعش من أوراق النعناع الطازجة وشرائح الليمون الأخضر والصودا."
+            },
+            {
+                id: 10,
+                name: "تشيز كيك التوت البري",
+                category: "مشروبات وحلويات",
+                price: 28,
+                rating: 4.9,
+                reviews: "4.1k",
+                popular: true,
+                image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80",
+                desc: "طبقة بسكويت مقرمشة مع كريمة الجبن الغنية وصوص التوت البري الطبيعي."
+            },
+            {
+                id: 11,
+                name: "روبيان ديناميت مقرمش",
+                category: "سلطات ومقبلات",
+                price: 44,
+                rating: 4.8,
+                reviews: "5.4k",
+                popular: false,
+                image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",
+                desc: "قطع الروبيان الذهبية المقرمشة مغطاة بصلصة الديناميت الكريمية الحارة قليلاً."
+            },
+            {
+                id: 12,
+                name: "عصير مانجو طازج طبيعي",
+                category: "مشروبات وحلويات",
+                price: 20,
+                rating: 4.7,
+                reviews: "3.5k",
+                popular: false,
+                image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80",
+                desc: "عصير مانجو طبيعي 100% محضر من أجود ثمار المانجو الطازجة بدون إضافات."
+            }
+        ];
+
+        // حالة التطبيق
+        let cart = [];
+        let favorites = [];
+        let popularPageIndex = 0;
+        let selectedCategory = 'all';
+        let searchQuery = '';
+
+        // إشعار Toast
+        function showToast(message, icon = 'fa-check') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = message;
+            document.getElementById('toastIcon').className = `fa-solid ${icon}`;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // عرض الأطباق الأكثر طلباً (4 أطباق في كل صفحة)
+        function renderPopularDishes() {
+            const popularItems = menuItems.filter(item => item.popular);
+            const itemsPerPage = 4;
+            const totalPages = Math.ceil(popularItems.length / itemsPerPage);
+            if (popularPageIndex >= totalPages) popularPageIndex = 0;
+            if (popularPageIndex < 0) popularPageIndex = totalPages - 1;
+
+            const start = popularPageIndex * itemsPerPage;
+            const visibleItems = popularItems.slice(start, start + itemsPerPage);
+
+            const grid = document.getElementById('popularDishesGrid');
+            grid.innerHTML = visibleItems.map((item, idx) => {
+                const isFav = favorites.includes(item.id);
+                const isHighlighted = idx === 2; // تمييز البطاقة الثالثة بزر ممتلئ كما في الصورة المرفقة
+                return `
+                    <div class="dish-card p-6 text-center flex flex-col justify-between relative">
+                        <!-- شريط علوي: المفضلة والتقييم -->
+                        <div class="flex items-center justify-between mb-3">
+                            <button onclick="toggleFavorite(${item.id})" aria-label="أضف للمفضلة" class="w-8 h-8 rounded-full bg-amber-50 hover:bg-rose-50 text-sm flex items-center justify-center transition-colors ${isFav ? 'text-rose-500' : 'text-gray-400'}">
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                            <div class="flex items-center gap-1 text-xs font-bold text-brandDark">
+                                <span>(${item.reviews})</span>
+                                <i class="fa-solid fa-star text-amber-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- صورة الطبق الدائرية -->
+                        <div>
+                            <div class="w-36 h-36 mx-auto rounded-full overflow-hidden shadow-md border-4 border-amber-50 mb-5 bg-creamCard">
+                                <img src="${item.image}" 
+                                     onerror="this.src='https://placehold.co/300x300/FFF6E9/F59E0B?text=طبق+شهي'"
+                                     alt="${item.name}" 
+                                     class="dish-img w-full h-full object-cover">
+                            </div>
+
+                            <h3 class="font-heading text-lg font-extrabold text-brandDark mb-1">${item.name}</h3>
+                            <div class="font-heading text-lg font-black text-brandOrange mb-2.5">${item.price} ر.س</div>
+                            <p class="text-xs text-brandMuted leading-relaxed line-clamp-2 mb-5">${item.desc}</p>
+                        </div>
+
+                        <!-- زر أضف إلى السلة -->
+                        <div>
+                            <button onclick="addToCartById(${item.id})" class="w-full py-2.5 px-5 rounded-xl font-bold text-sm transition-all ${
+                                isHighlighted 
+                                ? 'bg-brandOrange hover:bg-brandOrangeDark text-white shadow-orange-glow' 
+                                : 'bg-white hover:bg-brandOrange text-brandOrange hover:text-white border border-amber-300'
+                            }">
+                                أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // عرض قائمة الطعام الكاملة مع التصفية والبحث
+        function renderFullMenu() {
+            const filtered = menuItems.filter(item => {
+                const matchCategory = selectedCategory === 'all' || item.category === selectedCategory;
+                const matchSearch = item.name.includes(searchQuery) || item.desc.includes(searchQuery) || item.category.includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+
+            const grid = document.getElementById('fullMenuGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-amber-100">
+                        <i class="fa-solid fa-bowl-food text-4xl text-amber-300 mb-3"></i>
+                        <p class="font-bold text-brandDark">لم نجد أطباقاً تطابق بحثك "${searchQuery}"</p>
+                        <button onclick="resetMenuFilters()" class="mt-3 text-sm font-bold text-brandOrange hover:underline">عرض جميع الأطباق</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                return `
+                    <div class="dish-card p-5 flex items-center gap-4 text-right">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden flex-shrink-0 border-4 border-amber-50 shadow-sm bg-creamCard">
+                            <img src="${item.image}" 
+                                 onerror="this.src='https://placehold.co/250x250/FFF6E9/F59E0B?text=طبق'"
+                                 alt="${item.name}" 
+                                 class="dish-img w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100/80 text-brandOrangeDark">${item.category}</span>
+                                <button onclick="toggleFavorite(${item.id})" class="text-sm ${isFav ? 'text-rose-500' : 'text-gray-300 hover:text-rose-500'} transition-colors">
+                                    <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-heading font-extrabold text-brandDark text-base truncate">${item.name}</h3>
+                            <p class="text-xs text-brandMuted line-clamp-2 mt-1 mb-3">${item.desc}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-heading font-black text-brandOrange text-base">${item.price} ر.س</span>
+                                <button onclick="addToCartById(${item.id})" class="px-3.5 py-1.5 rounded-lg bg-brandOrange hover:bg-brandOrangeDark text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>أضف</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetMenuFilters() {
+            selectedCategory = 'all';
+            searchQuery = '';
+            document.getElementById('menuSearchInput').value = '';
+            document.querySelectorAll('.menu-tab').forEach(t => {
+                t.classList.remove('bg-brandOrange', 'text-white', 'shadow-orange-glow');
+                t.classList.add('bg-white', 'text-brandDark', 'border', 'border-amber-100');
+            });
+            const allTab = document.querySelector('.menu-tab[data-category="all"]');
+            allTab.classList.remove('bg-white', 'text-brandDark', 'border', 'border-amber-100');
+            allTab.classList.add('bg-brandOrange', 'text-white', 'shadow-orange-glow');
+            renderFullMenu();
+        }
+
+        // إدارة سلة الطلبات
+        function addToCartById(id) {
+            const dish = menuItems.find(item => item.id === id);
+            if (!dish) return;
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...dish, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${dish.name}" إلى السلة`);
+        }
+
+        function changeCartQty(id, delta) {
+            const index = cart.findIndex(c => c.id === id);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCountBadge').textContent = totalItems;
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-brandMuted">
+                        <div class="w-20 h-20 rounded-full bg-amber-50 text-amber-300 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <p class="font-bold text-brandDark text-base">سلة طلباتك فارغة حالياً</p>
+                        <p class="text-xs mt-1 max-w-xs">تصفح قائمة الطعام وأضف أطباقك المفضلة لتبدأ طلبك.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3.5 bg-[#FFFBF5] p-3 rounded-2xl border border-amber-100">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-xs flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-heading font-bold text-brandDark text-sm truncate">${item.name}</h4>
+                        <div class="text-brandOrange font-extrabold text-sm mt-0.5">${item.price * item.qty} ر.س</div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-amber-200">
+                        <button onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-amber-50 hover:bg-brandOrange hover:text-white text-brandDark text-xs font-bold transition-colors">+</button>
+                        <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-amber-50 hover:bg-rose-500 hover:text-white text-brandDark text-xs font-bold transition-colors">-</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const tax = +(subtotal * 0.15).toFixed(2);
+            const total = +(subtotal + tax).toFixed(2);
+
+            document.getElementById('cartSubtotal').textContent = `${subtotal} ر.س`;
+            document.getElementById('cartTax').textContent = `${tax} ر.س`;
+            document.getElementById('cartTotal').textContent = `${total} ر.س`;
+        }
+
+        // إدارة المفضلة
+        function toggleFavorite(id) {
+            const idx = favorites.indexOf(id);
+            if (idx === -1) {
+                favorites.push(id);
+                showToast('تمت الإضافة إلى قائمة المفضلة', 'fa-heart');
+            } else {
+                favorites.splice(idx, 1);
+                showToast('تمت الإزالة من المفضلة', 'fa-heart-crack');
+            }
+            updateFavoritesUI();
+            renderPopularDishes();
+            renderFullMenu();
+        }
+
+        function updateFavoritesUI() {
+            const badge = document.getElementById('favCountBadge');
+            if (favorites.length > 0) {
+                badge.textContent = favorites.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const list = document.getElementById('favoritesListContainer');
+            if (favorites.length === 0) {
+                list.innerHTML = `<p class="text-center text-brandMuted text-sm py-8">لم تقم بإضافة أي أطباق إلى المفضلة بعد.</p>`;
+                return;
+            }
+
+            const favItems = menuItems.filter(m => favorites.includes(m.id));
+            list.innerHTML = favItems.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FFFBF5] border border-amber-100">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-brandDark text-sm">${item.name}</h4>
+                            <span class="text-xs font-extrabold text-brandOrange">${item.price} ر.س</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="addToCartById(${item.id})" class="px-3 py-1.5 rounded-lg bg-brandOrange text-white text-xs font-bold">أضف للسلة</button>
+                        <button onclick="toggleFavorite(${item.id})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // تهيئة الأحداث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            // تعيين تاريخ اليوم كحد أدنى في حقل حجز الطاولة
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('resDate');
+            dateInput.min = today;
+            dateInput.value = today;
+
+            renderPopularDishes();
+            renderFullMenu();
+            updateCartUI();
+            updateFavoritesUI();
+
+            // قائمة الجوال
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+            // أزرار تنقل الأطباق الأكثر طلباً
+            document.getElementById('popularNextBtn').addEventListener('click', () => {
+                popularPageIndex++;
+                renderPopularDishes();
+            });
+            document.getElementById('popularPrevBtn').addEventListener('click', () => {
+                popularPageIndex--;
+                renderPopularDishes();
+            });
+
+            // تبويبات قائمة الطعام
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.menu-tab').forEach(t => {
+                        t.classList.remove('bg-brandOrange', 'text-white', 'shadow-orange-glow');
+                        t.classList.add('bg-white', 'text-brandDark', 'border', 'border-amber-100');
+                    });
+                    tab.classList.remove('bg-white', 'text-brandDark', 'border', 'border-amber-100');
+                    tab.classList.add('bg-brandOrange', 'text-white', 'shadow-orange-glow');
+                    selectedCategory = tab.dataset.category;
+                    renderFullMenu();
+                });
+            });
+
+            // البحث الفوري في القائمة
+            document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                renderFullMenu();
+            });
+
+            // التركيز على حقل البحث عند الضغط على أيقونة البحث في الشريط العلوي
+            document.getElementById('navSearchBtn').addEventListener('click', () => {
+                setTimeout(() => document.getElementById('menuSearchInput').focus(), 400);
+            });
+
+            // فتح وإغلاق سلة الطلبات
+            const cartDrawer = document.getElementById('cartDrawer');
+            document.getElementById('openCartBtn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+            document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+            document.getElementById('cartBackdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+            // إتمام الطلب من السلة
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                if (cart.length === 0) return;
+                cart = [];
+                updateCartUI();
+                cartDrawer.classList.add('hidden');
+                showToast('تم إرسال طلبك للمطبخ بنجاح! سيصلك قريباً 🍽️');
+            });
+
+            // فتح وإغلاق نافذة المفضلة
+            const favModal = document.getElementById('favoritesModal');
+            document.getElementById('favoritesBtn').addEventListener('click', () => {
+                favModal.classList.remove('hidden');
+                favModal.classList.add('flex');
+            });
+            document.getElementById('closeFavBtn').addEventListener('click', () => {
+                favModal.classList.add('hidden');
+                favModal.classList.remove('flex');
+            });
+            document.getElementById('favBackdrop').addEventListener('click', () => {
+                favModal.classList.add('hidden');
+                favModal.classList.remove('flex');
+            });
+
+            // إرسال نموذج حجز الطاولة
+            const resForm = document.getElementById('reservationForm');
+            const resConfirm = document.getElementById('reservationConfirmation');
+            resForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('resName').value.trim();
+                const phone = document.getElementById('resPhone').value.trim();
+                const date = document.getElementById('resDate').value;
+                const time = document.getElementById('resTime').value;
+                const guests = document.getElementById('resGuests').value;
+                const seating = document.querySelector('input[name="seatingType"]:checked').value;
+                const notes = document.getElementById('resNotes').value.trim();
+
+                const randomRef = '#FD-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('refNumber').textContent = randomRef;
+
+                document.getElementById('reservationSummaryBox').innerHTML = `
+                    <div class="flex justify-between"><span class="text-brandMuted">الاسم:</span><span class="font-bold text-brandDark">${name}</span></div>
+                    <div class="flex justify-between"><span class="text-brandMuted">رقم الجوال:</span><span dir="ltr" class="font-bold text-brandDark">${phone}</span></div>
+                    <div class="flex justify-between"><span class="text-brandMuted">التاريخ والوقت:</span><span class="font-bold text-brandDark">${date} | ${time}</span></div>
+                    <div class="flex justify-between"><span class="text-brandMuted">عدد الضيوف:</span><span class="font-bold text-brandDark">${guests}</span></div>
+                    <div class="flex justify-between"><span class="text-brandMuted">نوع الجلسة:</span><span class="font-bold text-brandOrange">${seating}</span></div>
+                    ${notes ? `<div class="pt-2 border-t border-amber-100 text-xs text-brandMuted"><strong>ملاحظات:</strong> ${notes}</div>` : ''}
+                `;
+
+                resForm.classList.add('hidden');
+                resConfirm.classList.remove('hidden');
+                showToast('تم تأكيد حجز طاولتك بنجاح!', 'fa-calendar-check');
+            });
+
+            // إجراء حجز جديد
+            document.getElementById('newReservationBtn').addEventListener('click', () => {
+                resForm.reset();
+                dateInput.value = today;
+                resConfirm.classList.add('hidden');
+                resForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
